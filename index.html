@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Europe 🇪🇺 | Deposit Gateway</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#070b14; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.09);
+  --txt:#e8eefc; --muted:#8ea0c0; --gold:#ffcc00; --blue:#2f6bff;
+  --green:#16c784; --red:#ea3943; --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--txt); min-height:100vh; overflow-x:hidden; line-height:1.6;
+}
+body::before{
+  content:''; position:fixed; inset:0; z-index:-1;
+  background:
+    radial-gradient(900px 520px at 12% -10%, rgba(47,107,255,.30), transparent 60%),
+    radial-gradient(720px 520px at 100% 0%, rgba(255,204,0,.14), transparent 60%),
+    radial-gradient(820px 620px at 50% 115%, rgba(22,199,132,.13), transparent 60%),
+    linear-gradient(180deg,#070b14,#0a1120 60%,#070b14);
+}
+/* ============ HEADER ============ */
+header{
+  position:sticky; top:0; z-index:60;
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  background:rgba(7,11,20,.75); border-bottom:1px solid var(--line);
+}
+.nav{max-width:1200px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.12rem;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand .flag{font-size:1.35rem}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+.links a{
+  color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:600;
+  padding:8px 12px;border-radius:10px;transition:.2s;white-space:nowrap;
+}
+.links a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+#langSelect{
+  background:rgba(255,255,255,.06);color:var(--txt);border:1px solid var(--line);
+  border-radius:10px;padding:8px 10px;font-size:.86rem;font-weight:600;cursor:pointer;outline:none;
+}
+#langSelect option{background:#0c1424;color:#e8eefc}
+/* ============ HERO ============ */
+.hero{max-width:1200px;margin:0 auto;padding:60px 18px 30px;text-align:center}
+.hero h1{font-size:clamp(1.9rem,5.2vw,3.1rem);font-weight:800;line-height:1.15;letter-spacing:-.5px}
+.hero h1 .flag{font-size:.9em}
+.hero h1 .grad{
+  background:linear-gradient(90deg,#ffcc00,#6ea8ff,#16c784);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);max-width:660px;margin:16px auto 26px;font-size:1.02rem}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border-radius:12px;font-weight:700;font-size:.95rem;
+  cursor:pointer;text-decoration:none;border:1px solid transparent;transition:.22s;
+}
+.btn.primary{background:linear-gradient(135deg,#ffcc00,#ffa800);color:#141a26;box-shadow:0 8px 26px rgba(255,204,0,.28)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(255,204,0,.38)}
+.btn.ghost{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--txt)}
+.btn.ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.btn.full{width:100%;margin-top:6px}
+/* ============ SECTIONS ============ */
+section{max-width:1200px;margin:0 auto;padding:38px 18px}
+.sec-head{margin-bottom:20px}
+.sec-head h2{font-size:clamp(1.3rem,3vw,1.85rem);font-weight:800}
+.sec-head p{color:var(--muted);font-size:.93rem;margin-top:4px}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.market-grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:980px){.market-grid{grid-template-columns:1.65fr 1fr}}
+/* ============ CHART ============ */
+.chart-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:10px}
+.pair{font-weight:800;font-size:1rem;letter-spacing:.4px}
+.price{font-size:1.7rem;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.2}
+.badge.live{
+  display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:800;letter-spacing:1px;
+  background:rgba(22,199,132,.14);color:var(--green);border:1px solid rgba(22,199,132,.35);
+  padding:5px 10px;border-radius:999px;
+}
+.badge.live::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 1.3s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+#chart{width:100%;height:300px;display:block;border-radius:12px}
+@media(max-width:640px){#chart{height:230px}}
+/* ============ ROBOT ============ */
+.bot-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.bot-avatar{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;
+  background:linear-gradient(135deg,rgba(47,107,255,.35),rgba(255,204,0,.25));
+  border:1px solid var(--line);animation:float 3s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.bot-head h3{font-size:1.05rem;font-weight:800}
+.muted{color:var(--muted)}
+.sm{font-size:.8rem}
+.stat-row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.08);font-size:.9rem;
+}
+.stat-row:last-of-type{border-bottom:none}
+.stat-row span:first-child{color:var(--muted)}
+.stat-row b{font-variant-numeric:tabular-nums}
+.val.up{color:var(--green)} .val.down{color:var(--red)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5a6a85;margin-inline-end:7px;transition:.3s}
+.dot.on{background:var(--green);box-shadow:0 0 0 4px rgba(22,199,132,.18);animation:blink 1.4s infinite}
+.signals-title{margin:14px 0 8px;font-size:.82rem;font-weight:800;color:var(--muted);letter-spacing:.5px}
+.signals{max-height:186px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-inline-end:4px}
+.signals::-webkit-scrollbar{width:5px}
+.signals::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:9px}
+.signal{
+  display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;
+  font-size:.78rem;padding:7px 10px;border-radius:9px;background:rgba(0,0,0,.28);
+  border:1px solid rgba(255,255,255,.06);animation:slideIn .35s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.signal .sig-dir{font-weight:800;padding:2px 8px;border-radius:6px;font-size:.72rem}
+.signal.buy .sig-dir{background:rgba(22,199,132,.16);color:var(--green)}
+.signal.sell .sig-dir{background:rgba(234,57,67,.16);color:var(--red)}
+.signal .sig-pair{font-weight:700}
+.signal .sig-price{color:var(--muted);font-variant-numeric:tabular-nums}
+.signal .sig-time{color:#5f7192;font-size:.7rem}
+.signal.empty{justify-content:center;color:var(--muted);grid-template-columns:1fr;text-align:center}
+.note{margin-top:12px;font-size:.75rem;color:#6d7f9e;text-align:center}
+/* ============ DEPOSIT ============ */
+.warn{
+  display:flex;gap:10px;align-items:flex-start;
+  background:rgba(255,204,0,.07);border:1px solid rgba(255,204,0,.28);
+  color:#e8d79a;border-radius:14px;padding:12px 14px;font-size:.85rem;margin-bottom:20px;
+}
+.deposit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.dcard{
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+  display:flex;flex-direction:column;gap:11px;transition:.25s;
+}
+.dcard:hover{transform:translateY(-4px);border-color:rgba(255,204,0,.42);box-shadow:0 16px 44px rgba(0,0,0,.45)}
+.dcard-head{display:flex;align-items:center;gap:10px}
+.dcard-head .ndot{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 12px currentColor}
+.dcard-head h3{font-size:1rem;font-weight:800}
+.dcard-head .net{font-size:.74rem;color:var(--muted);display:block;font-weight:500}
+.qr-wrap{display:grid;place-items:center;padding:8px 0}
+.qr-box{background:#fff;padding:9px;border-radius:14px;line-height:0}
+.qr-box img,.qr-box canvas{display:block;border-radius:6px}
+.lbl{font-size:.74rem;font-weight:700;color:var(--muted);letter-spacing:.4px}
+.addr{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.78rem;word-break:break-all;background:rgba(0,0,0,.38);
+  border:1px solid var(--line);border-radius:10px;padding:10px;color:#bcd0ff;display:block;
+}
+.copy-btn{
+  background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--txt);
+  padding:9px 14px;border-radius:10px;font-size:.82rem;font-weight:700;cursor:pointer;transition:.2s;
+}
+.copy-btn:hover{background:rgba(255,204,0,.16);border-color:rgba(255,204,0,.5);color:var(--gold)}
+.copy-btn.done{background:rgba(22,199,132,.18);border-color:rgba(22,199,132,.5);color:var(--green)}
+.txid{
+  width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(0,0,0,.38);color:var(--txt);font-family:ui-monospace,monospace;
+  font-size:.8rem;outline:none;transition:.2s;
+}
+.txid:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,204,0,.14)}
+.confirm-btn{
+  background:linear-gradient(135deg,#2f6bff,#1a4fd6);color:#fff;border:none;
+  padding:11px 16px;border-radius:10px;font-weight:800;font-size:.86rem;cursor:pointer;transition:.22s;
+}
+.confirm-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(47,107,255,.4)}
+.msg{font-size:.8rem;min-height:1.15em;line-height:1.5}
+.msg.ok{color:var(--green)} .msg.err{color:var(--red)}
+.support-link{color:var(--gold);font-weight:700;text-decoration:underline}
+/* ============ INVEST SECTION ============ */
+.invest-panel{
+  position:relative;
+  background:
+    radial-gradient(600px 280px at 50% 0%, rgba(255,204,0,.14), transparent 70%),
+    linear-gradient(160deg, rgba(255,204,0,.07), rgba(47,107,255,.08));
+  border:1px solid rgba(255,204,0,.28);
+  border-radius:22px;
+  padding:46px 24px 40px;
+  text-align:center;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.45);
+}
+.invest-panel::before{
+  content:'';
+  position:absolute; inset:-40%;
+  background:conic-gradient(from 0deg, transparent 0deg, rgba(255,204,0,.16) 60deg, transparent 120deg);
+  animation:spin 9s linear infinite;
+  z-index:0;
+  opacity:.9;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.invest-panel > *{position:relative; z-index:1}
+.invest-icon{
+  width:74px;height:74px;margin:0 auto 14px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  font-size:2.2rem;
+  background:linear-gradient(135deg, rgba(22,199,132,.28), rgba(255,204,0,.28));
+  border:2px solid rgba(255,204,0,.55);
+  box-shadow:0 0 40px rgba(255,204,0,.35);
+  animation:pop 2.2s ease-in-out infinite;
+}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.invest-panel h3{font-size:1.55rem;font-weight:800;margin-bottom:8px}
+.invest-panel p{color:var(--muted);max-width:560px;margin:0 auto 20px;font-size:.95rem}
+.invest-btn{
+  display:inline-flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,#ffcc00,#ff9d00);
+  color:#141a26;
+  padding:18px 44px;
+  border-radius:16px;
+  font-size:1.2rem;
+  font-weight:900;
+  letter-spacing:.4px;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  box-shadow:0 14px 42px rgba(255,170,0,.5);
+  transition:.28s;
+  position:relative;
+  overflow:hidden;
+}
+.invest-btn::after{
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(120deg, transparent 20%, rgba(255,255,255,.55) 50%, transparent 80%);
+  transform:translateX(-100%);
+  animation:shine 3s ease-in-out infinite;
+}
+@keyframes shine{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.invest-btn:hover{
+  transform:translateY(-4px) scale(1.03);
+  box-shadow:0 20px 60px rgba(255,170,0,.65);
+}
+.invest-btn:not(.active){
+  opacity:.55;
+  filter:grayscale(.55);
+  animation:none;
+}
+.invest-btn:not(.active)::after{animation:none; display:none}
+.invest-lock-hint{
+  margin-top:16px;
+  font-size:.86rem;
+  color:#e8d79a;
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(255,204,0,.08);
+  border:1px dashed rgba(255,204,0,.4);
+  padding:10px 18px; border-radius:12px;
+}
+.invest-lock-hint.hidden{display:none}
+.invest-status-list{
+  display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+  margin-top:18px;
+}
+.invest-chip{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:.78rem; font-weight:700;
+  padding:6px 12px; border-radius:999px;
+  background:rgba(22,199,132,.14);
+  color:var(--green);
+  border:1px solid rgba(22,199,132,.4);
+}
+.invest-chip::before{
+  content:'✓';
+  font-weight:900;
+}
+/* ============ FOOTER ============ */
+footer{
+  border-top:1px solid var(--line);margin-top:40px;padding:28px 18px;text-align:center;
+  color:var(--muted);font-size:.85rem;
+}
+/* ============ FLOATING SUPPORT BUTTON ============ */
+.fab{
+  position:fixed; inset-inline-end:22px; bottom:22px; z-index:100;
+  width:62px;height:62px;border-radius:50%;
+  display:grid;place-items:center;color:#141a26;
+  background:linear-gradient(135deg,#ffcc00,#ff9d00);
+  box-shadow:0 10px 30px rgba(255,170,0,.45);
+  text-decoration:none; animation:fabBounce 2.6s ease-in-out infinite;
+  transition:transform .25s;
+}
+.fab:hover{transform:scale(1.1) translateY(-4px);animation-play-state:paused}
+.fab svg{position:relative;z-index:2}
+.fab::before,.fab::after{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  border:2px solid var(--gold);animation:ring 2.6s ease-out infinite;
+}
+.fab::after{animation-delay:1.3s}
+@keyframes ring{0%{transform:scale(1);opacity:.85}100%{transform:scale(2);opacity:0}}
+@keyframes fabBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.fab-label{
+  position:fixed; inset-inline-end:96px; bottom:38px; z-index:100;
+  background:rgba(12,20,36,.95);color:var(--txt);border:1px solid var(--line);
+  padding:7px 13px;border-radius:10px;font-size:.8rem;font-weight:700;
+  white-space:nowrap;opacity:0;pointer-events:none;transition:.25s;
+  box-shadow:0 8px 24px rgba(0,0,0,.5);
+}
+.fab:hover + .fab-label{opacity:1;transform:translateX(0)}
+@media(max-width:520px){
+  .links{width:100%;order:3;justify-content:center;margin-inline-start:0}
+  #langSelect{margin-inline-start:auto}
+  .fab{width:56px;height:56px;inset-inline-end:16px;bottom:16px}
+  .fab-label{display:none}
+  .invest-btn{padding:16px 28px;font-size:1.05rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="nav">
+    <div class="brand"><span class="flag">🇪🇺</span> Europe</div>
+    <nav class="links">
+      <a href="#market" data-i18n="nav_market">Market</a>
+      <a href="#robot" data-i18n="nav_robot">Trading Robot</a>
+      <a href="#deposit" data-i18n="nav_deposit">Deposit</a>
+      <a href="#invest" data-i18n="nav_invest">Investment</a>
+    </nav>
+    <select id="langSelect" aria-label="Language">
+      <option value="ar">العربية</option>
+      <option value="en">English</option>
+      <option value="ru">Русский</option>
+      <option value="tr">Türkçe</option>
+      <option value="de">Deutsch</option>
+    </select>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <h1><span class="flag">🇪🇺</span> <span class="grad" data-i18n="hero_title">Deposit Gateway</span></h1>
+  <p data-i18n="hero_sub">Fast, secure and multilingual USDT deposits across major networks.</p>
+  <div class="btns">
+    <a class="btn primary" href="#deposit" data-i18n="hero_cta">Deposit Now</a>
+    <a class="btn ghost" href="#market" data-i18n="hero_cta2">Live Market</a>
+  </div>
+</section>
+
+<!-- ================= MARKET + ROBOT ================= -->
+<section id="market">
+  <div class="sec-head">
+    <h2 data-i18n="market_title">Live Market</h2>
+    <p data-i18n="market_sub">Simulated real-time price action</p>
+  </div>
+
+  <div class="market-grid">
+    <!-- Chart -->
+    <div class="panel">
+      <div class="chart-top">
+        <div>
+          <div class="pair">EUR / USDT</div>
+          <div class="price" id="livePrice">1.08500</div>
+        </div>
+        <div class="badge live" data-i18n="live">LIVE</div>
+      </div>
+      <canvas id="chart"></canvas>
+    </div>
+
+    <!-- Robot -->
+    <div class="panel" id="robot">
+      <div class="bot-head">
+        <div class="bot-avatar">🤖</div>
+        <div>
+          <h3 data-i18n="robot_title">Trading Robot</h3>
+          <p class="muted sm" data-i18n="robot_sub">Automated demo strategy simulator</p>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <span data-i18n="robot_status">Status</span>
+        <span><i class="dot" id="botStatusDot"></i><b id="botStatusText">Stopped</b></span>
+      </div>
+      <div class="stat-row">
+        <span data-i18n="robot_balance">Balance</span>
+        <b id="botBalance">$10,000.00</b>
+      </div>
+      <div class="stat-row">
+        <span data-i18n="robot_profit">Profit / Loss</span>
+        <b id="botPnl" class="val">+0.00 USDT</b>
+      </div>
+      <div class="stat-row">
+        <span data-i18n="robot_trades">Trades</span>
+        <b id="botTrades">0</b>
+      </div>
+
+      <button class="btn primary full" id="botStart" data-i18n="robot_start">Start Robot</button>
+
+      <div class="signals-title" data-i18n="robot_signals">Live Signals</div>
+      <div class="signals" id="botSignals"></div>
+
+      <p class="note" data-i18n="robot_note">Demo simulation only — not real trading.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEPOSIT ================= -->
+<section id="deposit">
+  <div class="sec-head">
+    <h2 data-i18n="deposit_title">Deposit Methods</h2>
+    <p data-i18n="deposit_sub">Choose a network and send USDT to the address below.</p>
+  </div>
+
+  <div class="warn">
+    <span>⚠️</span>
+    <span data-i18n="warning">Send only USDT on the selected network.</span>
+  </div>
+
+  <div class="deposit-grid" id="depositGrid"></div>
+</section>
+
+<!-- ================= INVEST ================= -->
+<section id="invest">
+  <div class="sec-head">
+    <h2 data-i18n="invest_title">Start Your Investment</h2>
+    <p data-i18n="invest_sub">Deposit completed? Launch your investment plan now.</p>
+  </div>
+
+  <div class="invest-panel">
+    <div class="invest-icon">🚀</div>
+    <h3 data-i18n="invest_ready">Deposit Confirmed</h3>
+    <p data-i18n="invest_desc">Your deposit proof has been received. Click the button below to start investing.</p>
+
+    <a id="investBtn"
+       href="https://europ941.github.io/Europe-/"
+       target="_blank" rel="noopener"
+       class="invest-btn">
+      <span data-i18n="invest_cta">Start Investment</span>
+      <span>🚀</span>
+    </a>
+
+    <div class="invest-lock-hint" id="investLockHint">
+      <span>🔒</span>
+      <span data-i18n="invest_locked">Submit a deposit first to unlock the investment button.</span>
+    </div>
+
+    <div class="invest-status-list" id="investStatusList"></div>
+
+    <p class="note" data-i18n="invest_note">You will be redirected to the secure investment platform.</p>
+  </div>
+</section>
+
+<footer>
+  <span data-i18n="footer">Europe 🇪🇺 — All rights reserved.</span>
+</footer>
+
+<!-- ================= FLOATING SUPPORT BUTTON ================= -->
+<a class="fab" href="mailto:e25021065@gmail.com" aria-label="Support" title="Support">
+  <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor"
+       stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="4.5" width="20" height="15" rx="3.5"/>
+    <path d="m3.2 7.4 8.8 5.9 8.8-5.9"/>
+  </svg>
+</a>
+<div class="fab-label" data-i18n="support_tip">Contact Support</div>
+
+<script>
+/* =========================================================
+   1) TRANSLATIONS
+   ========================================================= */
+const I18N = {
+  ar:{ dir:'rtl',
+    nav_market:'السوق', nav_robot:'روبوت التداول', nav_deposit:'الإيداع', nav_invest:'الاستثمار',
+    hero_title:'بوابة الإيداع',
+    hero_sub:'إيداع USDT سريع وآمن ومتعدد اللغات عبر أشهر الشبكات.',
+    hero_cta:'أودع الآن', hero_cta2:'السوق المباشر',
+    market_title:'السوق المباشر', market_sub:'محاكاة حركة الأسعار في الوقت الفعلي',
+    live:'مباشر',
+    robot_title:'روبوت التداول', robot_sub:'محاكي استراتيجية تداول آلي',
+    robot_status:'الحالة', robot_running:'يعمل', robot_stopped:'متوقف',
+    robot_balance:'الرصيد', robot_profit:'الربح / الخسارة', robot_trades:'الصفقات',
+    robot_start:'تشغيل الروبوت', robot_stop:'إيقاف الروبوت',
+    robot_signals:'الإشارات المباشرة', robot_empty:'لا توجد إشارات بعد',
+    robot_note:'محاكاة تجريبية فقط — ليست تداولاً حقيقياً.',
+    deposit_title:'طرق الإيداع', deposit_sub:'اختر الشبكة وأرسل USDT إلى العنوان أدناه.',
+    address:'عنوان الإيداع', copy:'نسخ', copied:'تم النسخ!', qr:'امسح رمز QR',
+    txid_label:'معرف المعاملة (TXID)', txid_ph:'الصق رقم TXID هنا',
+    confirm:'تأكيد الإيداع',
+    txid_err:'يرجى إدخال TXID صحيح (10 أحرف على الأقل).',
+    txid_ok:'تم إرسال طلب الإيداع. سيتحقق فريقنا من TXID قريباً.',
+    send_support:'إرسال التفاصيل إلى الدعم',
+    warning:'أرسل USDT فقط على الشبكة المحددة. إرسال أي عملة أخرى أو استخدام شبكة خاطئة قد يؤدي إلى خسارة دائمة.',
+    support:'الدعم', support_tip:'تواصل مع الدعم',
+    footer:'Europe 🇪🇺 — جميع الحقوق محفوظة.',
+    invest_title:'ابدأ استثمارك',
+    invest_sub:'أكملت الإيداع؟ ابدأ خطة الاستثمار الآن.',
+    invest_ready:'تم تأكيد الإيداع',
+    invest_desc:'تم استلام إثبات الإيداع الخاص بك. اضغط على الزر أدناه لبدء الاستثمار.',
+    invest_cta:'ابدأ الاستثمار',
+    invest_note:'سيتم نقلك إلى منصة الاستثمار الآمنة.',
+    invest_locked:'أرسل إيداعاً أولاً لتفعيل زر الاستثمار.'
+  },
+  en:{ dir:'ltr',
+    nav_market:'Market', nav_robot:'Trading Robot', nav_deposit:'Deposit', nav_invest:'Investment',
+    hero_title:'Deposit Gateway',
+    hero_sub:'Fast, secure and multilingual USDT deposits across major networks.',
+    hero_cta:'Deposit Now', hero_cta2:'Live Market',
+    market_title:'Live Market', market_sub:'Simulated real-time price action',
+    live:'LIVE',
+    robot_title:'Trading Robot', robot_sub:'Automated demo strategy simulator',
+    robot_status:'Status', robot_running:'Running', robot_stopped:'Stopped',
+    robot_balance:'Balance', robot_profit:'Profit / Loss', robot_trades:'Trades',
+    robot_start:'Start Robot', robot_stop:'Stop Robot',
+    robot_signals:'Live Signals', robot_empty:'No signals yet',
+    robot_note:'Demo simulation only — not real trading.',
+    deposit_title:'Deposit Methods', deposit_sub:'Choose a network and send USDT to the address below.',
+    address:'Deposit Address', copy:'Copy', copied:'Copied!', qr:'Scan QR',
+    txid_label:'Transaction ID (TXID)', txid_ph:'Paste your TXID here',
+    confirm:'Confirm Deposit',
+    txid_err:'Please enter a valid TXID (min 10 characters).',
+    txid_ok:'Deposit request submitted. Our team will verify your TXID shortly.',
+    send_support:'Send details to support',
+    warning:'Send only USDT on the selected network. Sending any other asset or using a wrong network may result in permanent loss.',
+    support:'Support', support_tip:'Contact Support',
+    footer:'Europe 🇪🇺 — All rights reserved.',
+    invest_title:'Start Your Investment',
+    invest_sub:'Deposit completed? Launch your investment plan now.',
+    invest_ready:'Deposit Confirmed',
+    invest_desc:'Your deposit proof has been received. Click the button below to start investing.',
+    invest_cta:'Start Investment',
+    invest_note:'You will be redirected to the secure investment platform.',
+    invest_locked:'Submit a deposit first to unlock the investment button.'
+  },
+  ru:{ dir:'ltr',
+    nav_market:'Рынок', nav_robot:'Торговый робот', nav_deposit:'Депозит', nav_invest:'Инвестиции',
+    hero_title:'Депозитный шлюз',
+    hero_sub:'Быстрые, безопасные и многоязычные депозиты USDT в основных сетях.',
+    hero_cta:'Внести депозит', hero_cta2:'Живой рынок',
+    market_title:'Живой рынок', market_sub:'Симуляция движения цены в реальном времени',
+    live:'LIVE',
+    robot_title:'Торговый робот', robot_sub:'Симулятор автоматической стратегии',
+    robot_status:'Статус', robot_running:'Работает', robot_stopped:'Остановлен',
+    robot_balance:'Баланс', robot_profit:'Прибыль / Убыток', robot_trades:'Сделки',
+    robot_start:'Запустить робота', robot_stop:'Остановить робота',
+    robot_signals:'Живые сигналы', robot_empty:'Пока нет сигналов',
+    robot_note:'Только демо-симуляция — не реальная торговля.',
+    deposit_title:'Способы депозита', deposit_sub:'Выберите сеть и отправьте USDT на указанный адрес.',
+    address:'Адрес депозита', copy:'Копировать', copied:'Скопировано!', qr:'Сканировать QR',
+    txid_label:'ID транзакции (TXID)', txid_ph:'Вставьте ваш TXID сюда',
+    confirm:'Подтвердить депозит',
+    txid_err:'Введите корректный TXID (минимум 10 символов).',
+    txid_ok:'Заявка на депозит отправлена. Наша команда проверит TXID в ближайшее время.',
+    send_support:'Отправить данные в поддержку',
+    warning:'Отправляйте только USDT в выбранной сети. Отправка другого актива или использование неверной сети может привести к безвозвратной потере.',
+    support:'Поддержка', support_tip:'Связаться с поддержкой',
+    footer:'Europe 🇪🇺 — Все права защищены.',
+    invest_title:'Начните инвестировать',
+    invest_sub:'Депозит завершён? Запустите инвестиционный план сейчас.',
+    invest_ready:'Депозит подтверждён',
+    invest_desc:'Ваше подтверждение депозита получено. Нажмите кнопку ниже, чтобы начать инвестировать.',
+    invest_cta:'Начать инвестиции',
+    invest_note:'Вы будете перенаправлены на защищённую инвестиционную платформу.',
+    invest_locked:'Сначала отправьте депозит, чтобы разблокировать кнопку.'
+  },
+  tr:{ dir:'ltr',
+    nav_market:'Piyasa', nav_robot:'İşlem Robotu', nav_deposit:'Yatırım', nav_invest:'Yatırım Planı',
+    hero_title:'Yatırım Kapısı',
+    hero_sub:'Başlıca ağlarda hızlı, güvenli ve çok dilli USDT yatırımı.',
+    hero_cta:'Şimdi Yatır', hero_cta2:'Canlı Piyasa',
+    market_title:'Canlı Piyasa', market_sub:'Gerçek zamanlı fiyat hareketi simülasyonu',
+    live:'CANLI',
+    robot_title:'İşlem Robotu', robot_sub:'Otomatik strateji simülatörü',
+    robot_status:'Durum', robot_running:'Çalışıyor', robot_stopped:'Durduruldu',
+    robot_balance:'Bakiye', robot_profit:'Kâr / Zarar', robot_trades:'İşlemler',
+    robot_start:'Robotu Başlat', robot_stop:'Robotu Durdur',
+    robot_signals:'Canlı Sinyaller', robot_empty:'Henüz sinyal yok',
+    robot_note:'Yalnızca demo simülasyonu — gerçek işlem değildir.',
+    deposit_title:'Yatırım Yöntemleri', deposit_sub:'Bir ağ seçin ve USDT\'yi aşağıdaki adrese gönderin.',
+    address:'Yatırım Adresi', copy:'Kopyala', copied:'Kopyalandı!', qr:'QR Tara',
+    txid_label:'İşlem Kimliği (TXID)', txid_ph:'TXID\'nizi buraya yapıştırın',
+    confirm:'Yatırımı Onayla',
+    txid_err:'Lütfen geçerli bir TXID girin (en az 10 karakter).',
+    txid_ok:'Yatırım talebi gönderildi. Ekibimiz TXID\'nizi kısa sürede doğrulayacak.',
+    send_support:'Bilgileri desteğe gönder',
+    warning:'Yalnızca seçilen ağda USDT gönderin. Başka bir varlık göndermek veya yanlış ağ kullanmak kalıcı kayba yol açabilir.',
+    support:'Destek', support_tip:'Destekle İletişime Geç',
+    footer:'Europe 🇪🇺 — Tüm hakları saklıdır.',
+    invest_title:'Yatırımınıza Başlayın',
+    invest_sub:'Yatırım tamamlandı mı? Yatırım planınızı şimdi başlatın.',
+    invest_ready:'Yatırım Onaylandı',
+    invest_desc:'Yatırım kanıtınız alındı. Yatırıma başlamak için aşağıdaki butona tıklayın.',
+    invest_cta:'Yatırıma Başla',
+    invest_note:'Güvenli yatırım platformuna yönlendirileceksiniz.',
+    invest_locked:'Yatırım butonunu açmak için önce bir yatırım gönderin.'
+  },
+  de:{ dir:'ltr',
+    nav_market:'Markt', nav_robot:'Handelsroboter', nav_deposit:'Einzahlung', nav_invest:'Investition',
+    hero_title:'Einzahlungs-Gateway',
+    hero_sub:'Schnelle, sichere und mehrsprachige USDT-Einzahlungen über die wichtigsten Netzwerke.',
+    hero_cta:'Jetzt einzahlen', hero_cta2:'Live-Markt',
+    market_title:'Live-Markt', market_sub:'Simulierte Preisbewegung in Echtzeit',
+    live:'LIVE',
+    robot_title:'Handelsroboter', robot_sub:'Automatischer Strategie-Simulator',
+    robot_status:'Status', robot_running:'Läuft', robot_stopped:'Gestoppt',
+    robot_balance:'Kontostand', robot_profit:'Gewinn / Verlust', robot_trades:'Trades',
+    robot_start:'Roboter starten', robot_stop:'Roboter stoppen',
+    robot_signals:'Live-Signale', robot_empty:'Noch keine Signale',
+    robot_note:'Nur Demo-Simulation — kein echter Handel.',
+    deposit_title:'Einzahlungsmethoden', deposit_sub:'Wählen Sie ein Netzwerk und senden Sie USDT an die untenstehende Adresse.',
+    address:'Einzahlungsadresse', copy:'Kopieren', copied:'Kopiert!', qr:'QR scannen',
+    txid_label:'Transaktions-ID (TXID)', txid_ph:'Fügen Sie hier Ihre TXID ein',
+    confirm:'Einzahlung bestätigen',
+    txid_err:'Bitte geben Sie eine gültige TXID ein (mindestens 10 Zeichen).',
+    txid_ok:'Einzahlungsanfrage gesendet. Unser Team prüft Ihre TXID in Kürze.',
+    send_support:'Details an den Support senden',
+    warning:'Senden Sie nur USDT im ausgewählten Netzwerk. Das Senden anderer Assets oder die Nutzung eines falschen Netzwerks kann zu dauerhaftem Verlust führen.',
+    support:'Support', support_tip:'Support kontaktieren',
+    footer:'Europe 🇪🇺 — Alle Rechte vorbehalten.',
+    invest_title:'Starten Sie Ihre Investition',
+    invest_sub:'Einzahlung abgeschlossen? Starten Sie jetzt Ihren Investitionsplan.',
+    invest_ready:'Einzahlung bestätigt',
+    invest_desc:'Ihr Einzahlungsnachweis wurde erhalten. Klicken Sie unten, um zu investieren.',
+    invest_cta:'Investition starten',
+    invest_note:'Sie werden zur sicheren Investitionsplattform weitergeleitet.',
+    invest_locked:'Senden Sie zuerst eine Einzahlung, um die Schaltfläche freizuschalten.'
+  }
+};
+
+/* =========================================================
+   2) NETWORKS
+   ========================================================= */
+const NETWORKS = [
+  { id:'bep20',  title:'USDT BEP20',        net:'BNB Smart Chain (BEP20)',  addr:'0xaf5EE409B0B1f958C2d15190FF72411f982E1c9a', color:'#F3BA2F' },
+  { id:'trc20',  title:'USDT TRC20',        net:'Tron (TRC20)',             addr:'TMPNRgMzDccPc7DCYZJK5HF7BqmTKZHAZ1',          color:'#EF0027' },
+  { id:'sol',    title:'USDT SOL',          net:'Solana (SPL)',             addr:'FgYJpd7RHd7QhGPq4w7foniCiwYBXj7HaBwVpiYUvdyA', color:'#9945FF' },
+  { id:'polygon',title:'USDT Polygon',      net:'Polygon (PoS)',            addr:'0xaf5EE409B0B1f958C2d15190FF72411f982E1c9a', color:'#8247E5' },
+  { id:'brc20',  title:'USDT BRC20',        net:'Bitcoin (BRC20)',          addr:'bc1qk0jjfqh698etwm056u3ht7lucqvnan6zlsa885', color:'#F7931A' },
+  { id:'erc20',  title:'USDT ERC20',        net:'Ethereum (ERC20)',         addr:'0xaf5EE409B0B1f958C2d15190FF72411f982E1c9a', color:'#627EEA' },
+  { id:'avax',   title:'USDT AVAX C-CHAIN', net:'Avalanche C-Chain',        addr:'0xaf5EE409B0B1f958C2d15190FF72411f982E1c9a', color:'#E84142' }
+];
+
+const SUPPORT_EMAIL = 'e25021065@gmail.com';
+let currentLang = 'en';
+const t = k => (I18N[currentLang] && I18N[currentLang][k]) || k;
+
+/* =========================================================
+   3) LANGUAGE ENGINE
+   ========================================================= */
+const SUPPORTED = ['ar','en','ru','tr','de'];
+
+function detectLang(){
+  const saved = localStorage.getItem('europe_lang');
+  if(saved && SUPPORTED.includes(saved)) return saved;
+  const nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+  const base = nav.split('-')[0];
+  return SUPPORTED.includes(base) ? base : 'en';
+}
+
+function applyLang(lang){
+  if(!I18N[lang]) lang = 'en';
+  currentLang = lang;
+  const d = I18N[lang];
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir  = d.dir;
+  document.body.dir = d.dir;
+
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n');
+    if(d[k] != null) el.textContent = d[k];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const k = el.getAttribute('data-i18n-ph');
+    if(d[k] != null) el.setAttribute('placeholder', d[k]);
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(el=>{
+    const k = el.getAttribute('data-i18n-title');
+    if(d[k] != null) el.setAttribute('title', d[k]);
+  });
+
+  document.getElementById('langSelect').value = lang;
+  localStorage.setItem('europe_lang', lang);
+
+  renderRobot();
+  renderSignals();
+  refreshAllCardMessages();
+  updateInvestState();
+}
+
+/* =========================================================
+   4) DEPOSIT CARDS
+   ========================================================= */
+function buildDepositCards(){
+  const grid = document.getElementById('depositGrid');
+  grid.innerHTML = '';
+
+  const stored = JSON.parse(localStorage.getItem('europe_txids') || '{}');
+
+  NETWORKS.forEach(n => {
+    const card = document.createElement('article');
+    card.className = 'dcard';
+    card.dataset.id = n.id;
+    card.dataset.addr = n.addr;
+
+    card.innerHTML = `
+      <div class="dcard-head">
+        <span class="ndot" style="background:${n.color};color:${n.color}"></span>
+        <div>
+          <h3>${n.title}</h3>
+          <span class="net">${n.net}</span>
+        </div>
+      </div>
+
+      <div class="qr-wrap">
+        <div class="qr-box"><div class="qr"></div></div>
+      </div>
+
+      <span class="lbl" data-i18n="address">Deposit Address</span>
+      <code class="addr">${n.addr}</code>
+      <button class="copy-btn" data-i18n="copy">Copy</button>
+
+      <span class="lbl" data-i18n="txid_label">Transaction ID (TXID)</span>
+      <input class="txid" type="text" data-i18n-ph="txid_ph" placeholder="Paste your TXID here" spellcheck="false">
+      <button class="confirm-btn" data-i18n="confirm">Confirm Deposit</button>
+      <p class="msg"></p>
+    `;
+
+    const qrBox = card.querySelector('.qr');
+    makeQR(qrBox, n.addr);
+
+    const copyBtn = card.querySelector('.copy-btn');
+    copyBtn.addEventListener('click', () => {
+      copyText(n.addr).then(() => {
+        copyBtn.textContent = t('copied');
+        copyBtn.classList.add('done');
+        setTimeout(() => {
+          copyBtn.textContent = t('copy');
+          copyBtn.classList.remove('done');
+        }, 1800);
+      });
+    });
+
+    card.querySelector('.confirm-btn').addEventListener('click', () => handleConfirm(card, n));
+
+    if(stored[n.id]) {
+      card.querySelector('.txid').value = stored[n.id];
+      setCardMsg(card, 'txid_ok', 'ok', n, stored[n.id]);
+    }
+
+    grid.appendChild(card);
+  });
+}
+
+function makeQR(container, text){
+  container.innerHTML = '';
+  if(window.QRCode){
+    try{
+      new QRCode(container, {
+        text: text,
+        width: 148,
+        height: 148,
+        colorDark: '#0b0f14',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+      return;
+    }catch(e){}
+  }
+  const img = document.createElement('img');
+  img.width = 148; img.height = 148;
+  img.alt = 'QR';
+  img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=148x148&data=' + encodeURIComponent(text);
+  container.appendChild(img);
+}
+
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(text).catch(()=>fallbackCopy(text));
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+function setCardMsg(card, key, cls, net, txid){
+  const msg = card.querySelector('.msg');
+  msg.className = 'msg ' + (cls || '');
+  msg.innerHTML = '';
+  card.dataset.msgKey = key || '';
+  card.dataset.msgCls = cls || '';
+  if(!key) return;
+
+  msg.textContent = t(key);
+
+  if(txid){
+    const br = document.createElement('br');
+    msg.appendChild(br);
+    const shortTx = txid.length > 14 ? txid.slice(0,10) + '…' + txid.slice(-6) : txid;
+    const span = document.createElement('span');
+    span.style.cssText = 'color:#8ea0c0;font-family:ui-monospace,monospace;font-size:.74rem';
+    span.textContent = shortTx + '  ';
+    msg.appendChild(span);
+
+    const a = document.createElement('a');
+    a.className = 'support-link';
+    a.href = 'mailto:' + SUPPORT_EMAIL
+      + '?subject=' + encodeURIComponent('Deposit TXID – ' + net.title)
+      + '&body=' + encodeURIComponent(
+          'Network: ' + net.title + ' (' + net.net + ')\n' +
+          'Address: ' + net.addr + '\n' +
+          'TXID: ' + txid + '\n'
+        );
+    a.textContent = t('send_support');
+    msg.appendChild(a);
+  }
+}
+
+function handleConfirm(card, net){
+  const input = card.querySelector('.txid');
+  const value = (input.value || '').trim();
+
+  if(value.length < 10){
+    setCardMsg(card, 'txid_err', 'err');
+    input.focus();
+    return;
+  }
+
+  const store = JSON.parse(localStorage.getItem('europe_txids') || '{}');
+  store[net.id] = value;
+  localStorage.setItem('europe_txids', JSON.stringify(store));
+
+  setCardMsg(card, 'txid_ok', 'ok', net, value);
+  updateInvestState();
+}
+
+function refreshAllCardMessages(){
+  document.querySelectorAll('.dcard').forEach(card => {
+    const key = card.dataset.msgKey;
+    if(!key) return;
+    const txid = card.querySelector('.txid').value.trim();
+    const net = NETWORKS.find(n => n.id === card.dataset.id);
+    setCardMsg(card, key, card.dataset.msgCls, net, txid);
+  });
+}
+
+/* =========================================================
+   5) INVEST STATE (NEW)
+   ========================================================= */
+function updateInvestState(){
+  const btn     = document.getElementById('investBtn');
+  const lockHint = document.getElementById('investLockHint');
+  const list    = document.getElementById('investStatusList');
+  if(!btn) return;
+
+  const store = JSON.parse(localStorage.getItem('europe_txids') || '{}');
+  const confirmedIds = Object.keys(store);
+
+  if(confirmedIds.length > 0){
+    btn.classList.add('active');
+    if(lockHint) lockHint.classList.add('hidden');
+  }else{
+    btn.classList.remove('active');
+    if(lockHint) lockHint.classList.remove('hidden');
+  }
+
+  /* status chips */
+  if(list){
+    list.innerHTML = '';
+    confirmedIds.forEach(id => {
+      const n = NETWORKS.find(x => x.id === id);
+      if(!n) return;
+      const chip = document.createElement('span');
+      chip.className = 'invest-chip';
+      chip.textContent = n.title;
+      list.appendChild(chip);
+    });
+  }
+}
+
+/* =========================================================
+   6) ANIMATED CANDLESTICK CHART
+   ========================================================= */
+function initChart(){
+  const canvas = document.getElementById('chart');
+  const ctx = canvas.getContext('2d');
+  const priceEl = document.getElementById('livePrice');
+
+  const candles = [];
+  let p = 1.08500;
+  for(let i = 0; i < 95; i++){
+    const o = p;
+    const c = o + (Math.random() - 0.5) * 0.0022;
+    candles.push({
+      o, c,
+      h: Math.max(o, c) + Math.random() * 0.0010,
+      l: Math.min(o, c) - Math.random() * 0.0010
+    });
+    p = c;
+  }
+
+  let tickCount = 0;
+
+  setInterval(() => {
+    const last = candles[candles.length - 1];
+    last.c += (Math.random() - 0.5) * 0.0016;
+    last.h = Math.max(last.h, last.c);
+    last.l = Math.min(last.l, last.c);
+
+    tickCount++;
+    if(tickCount % 6 === 0){
+      candles.push({ o: last.c, c: last.c, h: last.c, l: last.c });
+      if(candles.length > 150) candles.shift();
+    }
+    if(priceEl) priceEl.textContent = last.c.toFixed(5);
+  }, 850);
+
+  function draw(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = canvas.clientWidth;
+    const H = canvas.clientHeight;
+    if(W === 0 || H === 0){ requestAnimationFrame(draw); return; }
+
+    if(canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)){
+      canvas.width  = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const maxBars = Math.max(26, Math.floor(W / 11));
+    const vis = candles.slice(-maxBars);
+
+    let hi = -Infinity, lo = Infinity;
+    for(const c of vis){
+      if(c.h > hi) hi = c.h;
+      if(c.l < lo) lo = c.l;
+    }
+    const range = (hi - lo) || 0.001;
+    hi += range * 0.12;
+    lo -= range * 0.12;
+
+    const padR = 62, padT = 10, padB = 10;
+    const plotW = Math.max(10, W - padR);
+    const plotH = H - padT - padB;
+    const y = v => padT + (hi - v) / (hi - lo) * plotH;
+
+    ctx.lineWidth = 1;
+    ctx.font = '11px system-ui, -apple-system, sans-serif';
+    ctx.textBaseline = 'middle';
+    for(let i = 0; i <= 4; i++){
+      const yy = padT + i * plotH / 4;
+      ctx.strokeStyle = 'rgba(255,255,255,.06)';
+      ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(plotW, yy); ctx.stroke();
+
+      const val = hi - i * (hi - lo) / 4;
+      ctx.fillStyle = 'rgba(142,160,192,.85)';
+      ctx.fillText(val.toFixed(4), plotW + 9, yy);
+    }
+
+    const bw = plotW / vis.length;
+    const bodyW = Math.max(3, bw * 0.62);
+
+    for(let i = 0; i < vis.length; i++){
+      const c = vis[i];
+      const x = i * bw + bw / 2;
+      const up = c.c >= c.o;
+      const col = up ? '#16c784' : '#ea3943';
+
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, y(c.h));
+      ctx.lineTo(x, y(c.l));
+      ctx.stroke();
+
+      const yo = y(c.o), yc = y(c.c);
+      const top = Math.min(yo, yc);
+      const hgt = Math.max(1.6, Math.abs(yc - yo));
+      ctx.fillStyle = col;
+      ctx.fillRect(x - bodyW / 2, top, bodyW, hgt);
+
+      if(i === vis.length - 1){
+        const pulse = 0.18 + 0.14 * Math.sin(Date.now() / 280);
+        ctx.fillStyle = up
+          ? `rgba(22,199,132,${pulse})`
+          : `rgba(234,57,67,${pulse})`;
+        ctx.fillRect(x - bodyW / 2 - 3, top - 3, bodyW + 6, hgt + 6);
+      }
+    }
+
+    const lastClose = vis[vis.length - 1].c;
+    const ly = y(lastClose);
+    const pulse = 0.35 + 0.28 * Math.sin(Date.now() / 320);
+
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = `rgba(255,204,0,${pulse + 0.25})`;
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(0, ly);
+    ctx.lineTo(plotW, ly);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    const tagH = 20, tagW = padR - 4;
+    const ty = Math.max(padT, Math.min(ly - tagH / 2, padT + plotH - tagH));
+    ctx.fillStyle = '#ffcc00';
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(plotW + 3, ty, tagW, tagH, 5)
+                  : ctx.rect(plotW + 3, ty, tagW, tagH);
+    ctx.fill();
+
+    ctx.fillStyle = '#141a26';
+    ctx.font = 'bold 11px system-ui, sans-serif';
+    ctx.fillText(lastClose.toFixed(4), plotW + 9, ty + tagH / 2);
+
+    requestAnimationFrame(draw);
+  }
+
+  requestAnimationFrame(draw);
+  if(window.ResizeObserver){
+    new ResizeObserver(() => {}).observe(canvas);
+  }
+}
+
+/* =========================================================
+   7) TRADING ROBOT (DEMO SIMULATOR)
+   ========================================================= */
+const robot = {
+  running: false,
+  balance: 10000,
+  pnl: 0,
+  trades: 0,
+  signals: [],
+  timer: null
+};
+
+function renderRobot(){
+  const statusText = document.getElementById('botStatusText');
+  const statusDot  = document.getElementById('botStatusDot');
+  const balanceEl  = document.getElementById('botBalance');
+  const pnlEl      = document.getElementById('botPnl');
+  const tradesEl   = document.getElementById('botTrades');
+  const startBtn   = document.getElementById('botStart');
+
+  if(!statusText) return;
+
+  statusText.textContent = robot.running ? t('robot_running') : t('robot_stopped');
+  statusDot.classList.toggle('on', robot.running);
+
+  balanceEl.textContent = '$' + robot.balance.toLocaleString('en-US', {
+    minimumFractionDigits: 2, maximumFractionDigits: 2
+  });
+
+  pnlEl.textContent = (robot.pnl >= 0 ? '+' : '') + robot.pnl.toFixed(2) + ' USDT';
+  pnlEl.className = 'val ' + (robot.pnl >= 0 ? 'up' : 'down');
+
+  tradesEl.textContent = robot.trades;
+  startBtn.textContent = robot.running ? t('robot_stop') : t('robot_start');
+}
+
+function renderSignals(){
+  const box = document.getElementById('botSignals');
+  if(!box) return;
+  box.innerHTML = '';
+
+  if(robot.signals.length === 0){
+    const empty = document.createElement('div');
+    empty.className = 'signal empty';
+    empty.textContent = t('robot_empty');
+    box.appendChild(empty);
+    return;
+  }
+
+  robot.signals.forEach(s => {
+    const el = document.createElement('div');
+    el.className = 'signal ' + (s.dir === 'BUY' ? 'buy' : 'sell');
+    el.innerHTML =
+      `<span class="sig-dir">${s.dir}</span>` +
+      `<span class="sig-pair">${s.pair}</span>` +
+      `<span class="sig-price">${s.price}</span>` +
+      `<span class="sig-time">${s.time}</span>`;
+    box.appendChild(el);
+  });
+}
+
+function robotTick(){
+  const pairs = ['EUR/USDT', 'BTC/USDT', 'ETH/USDT', 'SOL/USDT', 'BNB/USDT'];
+  const pair  = pairs[Math.floor(Math.random() * pairs.length)];
+  const dir   = Math.random() > 0.46 ? 'BUY' : 'SELL';
+  const price = (1.08 + Math.random() * 0.02).toFixed(4);
+  const time  = new Date().toTimeString().slice(0, 8);
+
+  robot.signals.unshift({ pair, dir, price, time });
+  if(robot.signals.length > 14) robot.signals.pop();
+
+  robot.trades++;
+  const delta = (Math.random() - 0.42) * 14;
+  robot.pnl += delta;
+  robot.balance += delta;
+
+  renderRobot();
+  renderSignals();
+}
+
+function initRobot(){
+  const startBtn = document.getElementById('botStart');
+  startBtn.addEventListener('click', () => {
+    robot.running = !robot.running;
+
+    if(robot.running){
+      robot.timer = setInterval(robotTick, 1600);
+      robotTick();
+    }else{
+      clearInterval(robot.timer);
+      robot.timer = null;
+    }
+    renderRobot();
+  });
+
+  renderRobot();
+  renderSignals();
+}
+
+/* =========================================================
+   8) BOOTSTRAP
+   ========================================================= */
+(function init(){
+  buildDepositCards();
+  initChart();
+  initRobot();
+  updateInvestState();
+
+  applyLang(detectLang());
+
+  document.getElementById('langSelect').addEventListener('change', e => {
+    applyLang(e.target.value);
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if(target){
+        e.preventDefault();
+        target.scrollIntoView({ behavior:'smooth', block:'start' });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
